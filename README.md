@@ -1,102 +1,118 @@
-# Quran Learning App (MAD Project 1)
+# Quran Learning App (Flutter — Project 2)
 
-A feature-rich Flutter application designed for online Quran education, interactive learning, assignment tracking, and student-teacher collaboration.
+A modular, multi-role **Quran Learning & Academy Management** mobile application built with **Flutter** and **Material 3**. It enables **Students** and **Teachers** to manage Quranic courses, study interactive Tajweed/Qaida books, browse all 114 Surahs via the **AlQuran Cloud REST API** with offline caching, submit and grade recitation assignments, track attendance, and maintain persistent personal study notes.
 
-## 📖 Overview
-The **Quran Learning App** provides a unified mobile platform tailored for both Quran instructors (Teachers) and learners (Students). The app features an intuitive role-based workflow, interactive lessons, progress tracking, and custom animated UI components for an engaging user experience.
+---
 
-## ✨ Core Features
-- **Dual-Role Authentication**: Dedicated portals for Teachers and Students with persistent session management.
-- **Course & Lesson Management**: Structured Islamic and Quranic studies modules.
-- **Interactive Quizzes & Assessments**: Real-time feedback, grading, and score calculation.
-- **Assignment Submissions**: Submission tracking with teacher review and remarks.
-- **Fluid Animations**: Custom `AnimatedContainer` and `AnimatedCrossFade` transitions for modern micro-interactions.
+## Key Features
 
-## 🏗️ Architecture & Tech Stack
-- **Framework**: Flutter 3.x (Dart 3.x)
-- **Local Storage**: `shared_preferences` for offline data persistence
-- **State Management**: Reactive StatefulWidget architecture with modular Store pattern
-- **Design System**: Emerald Green & Islamic Gold aesthetic with Material 3 styling
+### Dual-Role Experience (Student & Teacher)
+- **Validated Authentication & Session Persistence**: Role-based Sign Up and Login (`Student` / `Teacher`), deterministic password hashing, inline `Form` validation, and automatic session restoration across app restarts.
+- **Interactive Digital Book Reader**: 3D perspective page-opening transition, swipeable `PageView`, adjustable Arabic script font size (`18–40 pt`), and direct navigation to course lectures.
+- **Live Al-Quran Explorer (API + Offline Fallback)**: Integrates the public **AlQuran Cloud API** (`https://api.alquran.cloud/v1`) to fetch all 114 Surahs (`quran-uthmani` Arabic + `en.asad` English translation), search by name/number, filter by Meccan/Medinan revelation, cache responses locally in `SharedPreferences`, and fall back cleanly to built-in offline Surahs when disconnected.
+- **Complete CRUD Workflows**:
+  - **Teacher**: Create/delete courses, add/edit/delete lectures, create/edit/delete assignments with due-date picker, review student submissions & grade (`0–100`) with feedback, mark student attendance (`Present`/`Absent`), and update student remarks/progress.
+  - **Student**: Track lecture completion, submit/edit assignments with recitation notes and attachment labels, inspect grades & teacher feedback, view attendance/certificates/analytics, and create/edit/pin/delete personal **Study Notes & Ayah Bookmarks**.
+- **Cross-Module Alerts & Notifications**: Automatically generates unread notifications when courses, lectures, assignments, or grades are published.
+- **Responsive & Accessible UI**: Adaptive Material 3 Light and Dark themes, mobile `NavigationBar` (< `760 px`) and tablet/desktop `NavigationRail` (>= `760 px`).
 
-## 🎨 Interactive Animations Showcase
-The app uses customized implicit animation widgets to provide tactile feedback and elevate user engagement:
-- **`Tap` Animation**: An interactive container wrapper utilizing `AnimatedScale` for subtle tactile bounce and smooth recovery on user interaction.
-- **`AuthCrossFade`**: Smooth `AnimatedCrossFade` transitions switching seamlessly between Login and Sign Up screens without page reloads.
-- **`DoneCrossFade`**: Real-time lecture completion indicator transforming from an action button into a completed status chip with custom easing curves.
-- **`BookCover`**: Dynamic 3D-styled book covers with gradients reflecting course progress and status.
+---
 
-## 👥 Role Workflows & Modules
+## Technologies & Packages Used
 
-### 🎓 Student Portal
-1. **Explore Courses**: Browse enrolled Quranic recitation, Tajweed, and Tafseer modules.
-2. **Interactive Lessons**: Read notes, listen/watch lectures, and mark lessons as complete with instant feedback.
-3. **Tasks & Submissions**: View assigned coursework, upload responses, and track real-time grading and teacher remarks.
-4. **Performance Record**: Track attendance rate, average score, and cumulative lectures completed.
+- **Framework**: Flutter `3.47.5` (Dart `3.13.4`, Material 3)
+- **Local Persistence**: [`shared_preferences`](https://pub.dev/packages/shared_preferences) (`^2.2.2`)
+- **HTTP Networking**: [`http`](https://pub.dev/packages/http) (`^1.7.0`)
+- **External API**: [AlQuran Cloud API](https://alquran.cloud/api) (public, no API key required)
+- **Icons**: `cupertino_icons` (`^1.0.8`) and Flutter Material Icons
 
-### 🧑‍🏫 Teacher Management Portal
-1. **Course Creation & Updates**: Add new lessons, lectures, and resources for students.
-2. **Assignment Publishing**: Distribute tasks with deadlines and point allocations.
-3. **Submissions Review**: Review submitted assignments, grade out of 100, and provide constructive feedback.
-4. **Student Directory**: Monitor roster of enrolled students and overall engagement.
+---
 
-## 📁 Repository Structure
+## Project Architecture
+
 ```text
 lib/
-├── main.dart                      # Core app initialization, routing, screens & reactive store
-├── animated_container_widget.dart # Custom AnimatedContainer & AnimatedScale components
-└── animated_cross_fade_widget.dart# Implicit AnimatedCrossFade transitions for forms & chips
-android/                           # Android native configuration & Gradle scripts
-ios/                               # iOS project files & AppFramework configurations
-web/                               # Progressive Web App assets and HTML entry
-test/                              # Flutter unit & widget integration tests
+├── main.dart                                # App entry point, dependency wiring, theme switching
+├── theme/
+│   └── app_theme.dart                       # AppColors, lightTheme, darkTheme (Material 3)
+├── models/
+│   ├── alert_item.dart                      # Notification / alert model + JSON serialization
+│   ├── app_user.dart                        # UserRole enum & AppUser model with password verification
+│   ├── assignment.dart                      # Assignment & Submission models + JSON serialization
+│   ├── course.dart                          # Course, Lesson, LessonType & BookPageContent models
+│   ├── pupil.dart                           # Student roster & attendance model
+│   ├── study_note.dart                      # Personal Quran study notes & bookmarks model
+│   └── surah.dart                           # SurahSummary, AyahItem & SurahDetail API models
+├── services/
+│   ├── app_state.dart                       # ChangeNotifier managing auth, CRUD, analytics & state
+│   ├── quran_api_service.dart               # AlQuran Cloud HTTP client + local cache & offline fallback
+│   ├── seed_data.dart                       # Initial courses, pupils, assignments, alerts & fallback Surahs
+│   └── storage_service.dart                 # SharedPreferences JSON storage wrapper
+├── utils/
+│   ├── formatters.dart                      # Date, relative-time, and percentage formatters
+│   ├── ui_helpers.dart                      # Snackbars, confirmation dialogs, and AppBar builder
+│   └── validators.dart                      # Form validators & deterministic password hash helper
+├── widgets/
+│   ├── animated_button.dart                 # Reusable animated CTA button with loading/disabled state
+│   ├── auth_cross_fade.dart                 # AnimatedCrossFade auth forms & DoneCrossFade toggle
+│   ├── book_cover.dart                      # Stylized course book cover component
+│   ├── dots_indicator.dart                  # Animated page indicator dots
+│   ├── empty_state.dart                     # Empty & offline-error state placeholder widget
+│   ├── input_field.dart                     # Validated TextFormField with password visibility toggle
+│   ├── progress_bar.dart                    # Tween-animated linear progress bar
+│   ├── quick_buttons_row.dart               # Responsive quick-summary action wrap
+│   ├── role_card.dart                       # Animated Student/Teacher role selector card
+│   ├── stat_card.dart                       # Dashboard KPI metric card
+│   └── tap_effect.dart                      # Scale tap feedback & popIn entrance animation
+└── screens/
+    ├── auth/auth_screen.dart                # Role selection, Login & Sign Up screen
+    ├── common/
+    │   ├── info_screen.dart                 # Filtered summary list screen
+    │   └── profile_settings_screen.dart     # Profile edit, Dark Mode, Arabic font slider, reset & logout
+    ├── courses/
+    │   ├── book_reader_screen.dart          # 3D-opening digital book reader
+    │   ├── course_detail_screen.dart        # Lectures & Students tabs + Teacher lesson CRUD
+    │   └── lesson_screen.dart               # Lecture reader + completion toggle + quick study note
+    ├── home/courses_page.dart               # Courses dashboard with search, category filter & Create Course
+    ├── quran/
+    │   ├── quran_explorer_screen.dart       # Live 114-Surah explorer with search & revelation filter
+    │   └── surah_detail_screen.dart         # Arabic Uthmani + English Asad translation & bookmarking
+    ├── shell/main_shell.dart                # Responsive NavigationBar / NavigationRail shell
+    ├── student/
+    │   ├── alerts_page.dart                 # Notification feed & read/unread tracking
+    │   ├── record_page.dart                 # Student KPIs, Study Notes CRUD & graded marks
+    │   └── student_tasks_page.dart          # Task filters, submission bottom sheet & feedback viewer
+    └── teacher/
+        ├── students_page.dart               # Roster search, attendance marking & progress updates
+        ├── submissions_screen.dart          # Submission list & 0–100 grading dialog
+        └── teacher_tasks_page.dart          # Assignment CRUD & submission counter
 ```
 
-## 🚀 Getting Started & Installation
+---
 
-### Prerequisites
-- Flutter SDK (`^3.5.0` or later)
-- Dart SDK (`^3.5.0` or later)
-- Android Studio / VS Code with Flutter extension
-- An Android Device / Emulator or Chrome browser
+## Setup & Run Instructions
 
-### Installation Steps
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/45804-maker/MAD-Project-1.git
-   cd MAD-Project-1
-   ```
-2. **Install project dependencies:**
+1. **Prerequisites**:
+   - Flutter SDK (`>= 3.47.x`, Dart `>= 3.13.x`)
+   - Android Studio / VS Code with an Android emulator, physical device, Chrome, or Windows desktop target.
+2. **Install dependencies**:
    ```bash
    flutter pub get
    ```
-3. **Run the application:**
+3. **Run static analysis & tests**:
+   ```bash
+   flutter analyze
+   flutter test
+   ```
+4. **Run the application**:
    ```bash
    flutter run
    ```
-4. **Execute tests:**
-   ```bash
-   flutter test
-   ```
 
-## 📋 Release Changelog & Development Milestones
+---
 
-### Version 1.0.0 (October 2026)
-- **Oct 11, 2026**: Project initialized with Flutter 3 skeleton and fundamental assets.
-- **Oct 12, 2026**: Architectural blueprint established; enhanced authentication validators with strict Gmail & password security checks.
-- **Oct 13, 2026**: Integrated implicit animation system featuring tactile `Tap` feedback and interactive card transitions.
-- **Oct 14, 2026**: Enhanced `AuthCrossFade` and `DoneCrossFade` with cubic easing curves and accessible responsive sizing.
-- **Oct 15, 2026**: Implemented student performance tracking cards and graded coursework summaries.
-- **Oct 16, 2026**: Added teacher assignment grading workflow, score validation (0-100), and remarks dialog.
-- **Oct 17, 2026**: Elevated `BookCover` aesthetics with layered gold foil borders and realistic spine drop shadows.
-- **Oct 18, 2026**: Fortified `Store` state management with defensive JSON parsing and real-time subscriber notifications.
-- **Oct 19, 2026**: Configured comprehensive test suite verifying root widget hierarchy, theme binding, and screen routing.
-- **Oct 20, 2026**: Cleaned up documentation, finalized architecture diagrams, and published v1.0.0 milestone.
+## Third-Party Acknowledgements
 
-## 📄 License
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-
-
-
-
-
+- **AlQuran Cloud REST API** (`https://api.alquran.cloud/v1`): Public Quran text (`quran-uthmani`) and English translation (`en.asad`) endpoints.
+- **Flutter & Dart Packages**: `shared_preferences`, `http`, `cupertino_icons`, and `flutter_lints`.
+- **UI Icons**: Material Design Icons bundled with Flutter.
