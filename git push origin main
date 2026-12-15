@@ -1,0 +1,5 @@
+[33mf420421[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m Initial project setup and repository configuration
+[33mf1fbdec[m Merge remote history into Quran learning app
+[33mdc693b6[m Build modular Quran learning app
+[33m7c3d5a0[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m docs: finalize v1.0.0 changelog, project milestones, and license in README
+[33m94cb3ce[m refactor: clean up docstrings, standardize code comments and improve parameter docs in animated_container_widget
