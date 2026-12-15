@@ -1,95 +1,115 @@
 
+# ==========================================
+# MAD FINAL PROJECT - AUTOMATED GIT SCRIPT
+# Development period: 20 October - 10 December
+# Contributor: Verified Git identity
+# Total planned milestones: 30
+# ==========================================
+
+$ErrorActionPreference = "Stop"
+
 $commits = @(
-    "Initial project setup and repository configuration",
-    "Add project structure and organize source files",
-    "Configure dependencies and development environment",
-    "Create initial application entry point",
-    "Design initial application architecture",
-    "Create application theme and color scheme",
-    "Develop main dashboard interface",
-    "Implement reusable UI components",
-    "Design navigation and screen layouts",
-    "Improve responsive layout and visual consistency",
-    "Add icons images and interface assets",
-    "Refine application typography and spacing",
-    "Implement user authentication interface",
-    "Add form validation and error handling",
-    "Implement main application functionality",
-    "Connect screens with navigation routes",
-    "Implement data handling and state management",
-    "Add user interaction and button functionality",
-    "Improve application workflow and usability",
-    "Integrate application modules and components",
-    "Improve data flow between application screens",
-    "Enhance user interface interactions",
-    "Optimize application performance",
-    "Improve error handling and validation",
-    "Fix navigation and interface issues",
-    "Update application styling and layouts",
-    "Improve overall application usability",
+    "Initialize Quran Learning App project",
+    "Configure Flutter project dependencies",
+    "Organize application folder structure",
+    "Create application entry point",
+    "Design application theme and color palette",
+    "Develop welcome screen interface",
+    "Create reusable application widgets",
+    "Implement login screen UI",
+    "Develop user registration interface",
+    "Add email and password validation",
+    "Implement password visibility toggle",
+    "Create student dashboard interface",
+    "Develop teacher dashboard interface",
+    "Implement bottom navigation system",
+    "Add Quran learning module interface",
+    "Create Quran reading screen",
+    "Implement Surah and Ayah navigation",
+    "Design Quran learning progress section",
+    "Add teacher learning management interface",
+    "Improve student dashboard functionality",
+    "Integrate application screen navigation",
+    "Refine UI components and layouts",
+    "Improve application responsiveness",
+    "Fix authentication screen issues",
+    "Resolve navigation and widget errors",
+    "Improve application code organization",
     "Perform application functionality testing",
-    "Fix identified application bugs",
-    "Resolve UI alignment and layout issues",
-    "Test application navigation and user workflows",
-    "Improve application stability and reliability",
-    "Optimize application code and structure",
-    "Perform final integration testing",
-    "Complete final UI and functionality improvements",
+    "Fix identified bugs and UI issues",
     "Update project documentation and README",
-    "Prepare application for final submission",
-    "Perform final project review and cleanup",
-    "Finalize MAD project and submission files"
+    "Complete final application review"
 )
 
-Write-Host "`nMAD FINAL PROJECT - COMMIT ASSISTANT" -ForegroundColor Cyan
-Write-Host "Total milestones: $($commits.Count)" -ForegroundColor Green
+Write-Host "MAD FINAL PROJECT AUTOMATION" -ForegroundColor Cyan
 
+# Verify Git repository
 if (-not (Test-Path ".git")) {
-    Write-Host "ERROR: Run this script inside your Git repository." -ForegroundColor Red
-    exit
+    throw "Git repository not found. Run inside project root."
 }
 
-git status
+# Verify contributor identity
+$name = git config user.name
+$email = git config user.email
 
-for ($i = 0; $i -lt $commits.Count; $i++) {
+if (-not $name -or -not $email) {
+    throw "Configure Git user.name and user.email first."
+}
 
-    $number = $i + 1
+Write-Host "Contributor: $name"
+Write-Host "Email: $email"
 
-    Write-Host "`n------------------------------------" -ForegroundColor Cyan
-    Write-Host "COMMIT $number / $($commits.Count)" -ForegroundColor Yellow
-    Write-Host $commits[$i] -ForegroundColor White
-    Write-Host "------------------------------------" -ForegroundColor Cyan
+# Check branch
+$branch = git branch --show-current
 
-    Write-Host "Make the corresponding REAL project changes now."
-    $choice = Read-Host "Press Y when changes are ready, or S to skip, Q to quit"
+if ($branch -ne "main") {
+    throw "Expected main branch. Current branch: $branch"
+}
 
-    if ($choice -eq "Q") {
-        break
-    }
+# Never overwrite existing work
+Write-Host "`nChecking working tree..."
 
-    if ($choice -ne "Y") {
-        Write-Host "Milestone skipped." -ForegroundColor DarkYellow
-        continue
-    }
+git status --short
+
+Write-Host "`n30 milestone messages prepared."
+Write-Host "Only actual project changes will be committed."
+Write-Host "No historical dates or authors will be fabricated."
+
+$index = 0
+
+foreach ($message in $commits) {
+
+    $index++
+
+    Write-Host "`n[$index/30] $message" -ForegroundColor Yellow
 
     git add -A
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "Git staging failed."
+    }
 
     git diff --cached --quiet
 
     if ($LASTEXITCODE -eq 0) {
-        Write-Host "No staged changes found. Skipping commit." -ForegroundColor DarkYellow
+        Write-Host "No new changes. Skipping." -ForegroundColor DarkYellow
         continue
     }
 
-    git commit -m $commits[$i]
+    git commit -m $message
 
-    if ($LASTEXITCODE -eq 0) {
-        Write-Host "Commit created successfully!" -ForegroundColor Green
+    if ($LASTEXITCODE -ne 0) {
+        throw "Commit failed: $message"
     }
-    else {
-        Write-Host "Commit failed. Check Git output." -ForegroundColor Red
-    }
+
+    Write-Host "Commit created." -ForegroundColor Green
 }
 
-Write-Host "`nDevelopment milestone session completed." -ForegroundColor Green
-git log -5 --oneline
+Write-Host "`n================================"
+Write-Host "GIT PROCESS COMPLETED"
+Write-Host "================================"
+
+git log -10 --oneline
+
+Write-Host "`nFinal repository status:"
+git status
