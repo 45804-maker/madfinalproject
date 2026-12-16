@@ -109,6 +109,15 @@ lib/
    flutter run
    ```
 
+### Deploy to Vercel
+
+The root `vercel.json` configures Vercel to build the Flutter web app and publish
+`build/web`. The build script downloads the pinned Flutter SDK and verifies its
+SHA-256 checksum before building.
+
+Connect the repository to Vercel and deploy the `main` branch. Vercel will run
+the configured build command on each deployment.
+
 ---
 
 ## Third-Party Acknowledgements
