@@ -3,66 +3,79 @@ import 'animated_container_widget.dart';
 
 // =====================================================================
 //  ANIMATED CROSSFADE WIDGETS
-//  Is file ke sab widgets AnimatedCrossFade use karte hain.
+//  Is file mein AnimatedCrossFade use hua hai.
 // =====================================================================
 
 /// Login form aur Sign Up form ek dusre mein smoothly fade hote hain.
 class AuthCrossFade extends StatelessWidget {
   final bool showLogin;
-  final TextEditingController name, email, pass, conf;
-  const AuthCrossFade({super.key, required this.showLogin, required this.name, required this.email, required this.pass, required this.conf});
+  final TextEditingController name;
+  final TextEditingController email;
+  final TextEditingController pass;
+  final TextEditingController confirm;
+
+  const AuthCrossFade({
+    super.key,
+    required this.showLogin,
+    required this.name,
+    required this.email,
+    required this.pass,
+    required this.confirm,
+  });
 
   @override
-  Widget build(BuildContext context) => AnimatedCrossFade(
-    duration: const Duration(milliseconds: 350),
-    firstCurve: Curves.easeInOutCubic,
-    secondCurve: Curves.easeInOutCubic,
-    sizeCurve: Curves.easeInOutCubic,
-    crossFadeState: showLogin ? CrossFadeState.showFirst : CrossFadeState.showSecond,
-    // pehli state: Login
-    firstChild: Column(children: [
-      AppField(email, 'Email', Icons.email, kt: TextInputType.emailAddress),
-      AppField(pass, 'Password', Icons.lock, pass: true),
-    ]),
-    // dusri state: Sign Up
-    secondChild: Column(children: [
-      AppField(name, 'Full name', Icons.person),
-      AppField(email, 'Email (@gmail.com)', Icons.email, kt: TextInputType.emailAddress),
-      AppField(pass, 'Password', Icons.lock, pass: true),
-      AppField(conf, 'Confirm password', Icons.lock_outline, pass: true),
-      Padding(
-        padding: const EdgeInsets.only(top: 4, left: 4),
-        child: Align(
+  Widget build(BuildContext context) {
+    // Pehli state: Login form
+    final loginForm = Column(
+      children: [
+        InputField(email, 'Email', Icons.email, keyboardType: TextInputType.emailAddress),
+        InputField(pass, 'Password', Icons.lock, isPassword: true),
+      ],
+    );
+
+    // Dusri state: Sign Up form
+    final signupForm = Column(
+      children: [
+        InputField(name, 'Full name', Icons.person),
+        InputField(email, 'Email (@gmail.com)', Icons.email, keyboardType: TextInputType.emailAddress),
+        InputField(pass, 'Password', Icons.lock, isPassword: true),
+        InputField(confirm, 'Confirm password', Icons.lock_outline, isPassword: true),
+        Align(
           alignment: Alignment.centerLeft,
           child: Text(
-            'Min 8 characters with uppercase, lowercase, and a number.',
-            style: TextStyle(color: Colors.grey.shade700, fontSize: 12, fontWeight: FontWeight.w500),
+            'Min 8 characters with uppercase, lowercase and a number.',
+            style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
           ),
         ),
-      ),
-    ]),
-  );
+      ],
+    );
+
+    return AnimatedCrossFade(
+      duration: const Duration(milliseconds: 400),
+      crossFadeState: showLogin ? CrossFadeState.showFirst : CrossFadeState.showSecond,
+      firstChild: loginForm,
+      secondChild: signupForm,
+    );
+  }
 }
 
 /// Lecture screen: "Mark as completed" button fade hokar "Completed" chip ban jata hai.
 class DoneCrossFade extends StatelessWidget {
-  final bool done;
+  final bool isDone;
   final VoidCallback onDone;
-  const DoneCrossFade({super.key, required this.done, required this.onDone});
+
+  const DoneCrossFade({super.key, required this.isDone, required this.onDone});
 
   @override
-  Widget build(BuildContext context) => AnimatedCrossFade(
-    duration: const Duration(milliseconds: 400),
-    firstCurve: Curves.easeInOut,
-    secondCurve: Curves.easeInOut,
-    sizeCurve: Curves.easeInOut,
-    crossFadeState: done ? CrossFadeState.showSecond : CrossFadeState.showFirst,
-    firstChild: AnimButton('Mark as completed', onDone),
-    secondChild: const Chip(
-      label: Text('Completed', style: TextStyle(fontWeight: FontWeight.w600, color: green)),
-      avatar: Icon(Icons.check_circle_rounded, size: 18, color: green),
-      backgroundColor: Color(0xFFE8F5E9),
-      side: BorderSide(color: Color(0xFFC8E6C9)),
-    ),
-  );
+  Widget build(BuildContext context) {
+    return AnimatedCrossFade(
+      duration: const Duration(milliseconds: 500),
+      crossFadeState: isDone ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+      firstChild: AnimatedButton('Mark as completed', onDone),
+      secondChild: const Chip(
+        label: Text('Completed'),
+        avatar: Icon(Icons.check, size: 16, color: green),
+      ),
+    );
+  }
 }
