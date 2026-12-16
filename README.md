@@ -23,8 +23,9 @@ A modular, multi-role **Quran Learning & Academy Management** mobile application
 - **Framework**: Flutter `3.47.5` (Dart `3.13.4`, Material 3)
 - **Local Persistence**: [`shared_preferences`](https://pub.dev/packages/shared_preferences) (`^2.2.2`)
 - **HTTP Networking**: [`http`](https://pub.dev/packages/http) (`^1.7.0`)
+- **Media Playback**: [`video_player`](https://pub.dev/packages/video_player) (`^2.8.2`)
 - **External API**: [AlQuran Cloud API](https://alquran.cloud/api) (public, no API key required)
-- **Icons**: `cupertino_icons` (`^1.0.8`) and Flutter Material Icons
+- **Icons**: [`cupertino_icons`](https://pub.dev/packages/cupertino_icons) (`^1.0.8`) and Flutter Material Icons
 
 ---
 
@@ -109,19 +110,10 @@ lib/
    flutter run
    ```
 
-### Deploy to Vercel
-
-The root `vercel.json` configures Vercel to build the Flutter web app and publish
-`build/web`. The build script downloads the pinned Flutter SDK and verifies its
-SHA-256 checksum before building.
-
-Connect the repository to Vercel and deploy the `main` branch. Vercel will run
-the configured build command on each deployment.
-
 ---
 
 ## Third-Party Acknowledgements
 
 - **AlQuran Cloud REST API** (`https://api.alquran.cloud/v1`): Public Quran text (`quran-uthmani`) and English translation (`en.asad`) endpoints.
-- **Flutter & Dart Packages**: `shared_preferences`, `http`, `cupertino_icons`, and `flutter_lints`.
+- **Flutter & Dart Packages**: `shared_preferences`, `http`, `video_player`, `cupertino_icons`, and `flutter_lints`.
 - **UI Icons**: Material Design Icons bundled with Flutter.
