@@ -13,6 +13,7 @@ curl --fail --location --retry 3 \
 
 printf '%s  %s\n' "$sha256" "${work_dir}/${archive}" | sha256sum --check --status
 tar -xJf "${work_dir}/${archive}" -C "$work_dir"
+git config --global --add safe.directory "${work_dir}/flutter"
 
 "${work_dir}/flutter/bin/flutter" config --no-analytics
 "${work_dir}/flutter/bin/flutter" build web --release
